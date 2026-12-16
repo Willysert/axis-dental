@@ -195,7 +195,7 @@ section { scroll-margin-top: 76px; }
 
 /* Equipo: tarjetas sobre salvia claro (estilo Lumina) */
 .team-zone { background: linear-gradient(180deg, var(--white) 0 22%, var(--sage-soft) 22% 100%); }
-.docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 36px); max-width: 1160px; margin-inline: auto; }
+.docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 36px); max-width: 780px; margin-inline: auto; }
 @media (max-width: 900px) { .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .doc { background: var(--white); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--shadow); display: grid; align-content: start; }
 .doc-photo { background: linear-gradient(180deg, #dfe7e5, #c7d4d1); }
@@ -314,7 +314,8 @@ section { scroll-margin-top: 76px; }
 .faq-item[data-open] summary::after { transform: rotate(45deg); }
 .faq-item p { color: rgba(243,237,228,.85); padding: 0 0 24px; max-width: 64ch; }
 .reels.solo { grid-template-columns: minmax(0, 360px); justify-content: center; }
-@media (min-width: 761px) { #videos .reels, #testimonios .reels { grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; } }
+@media (min-width: 761px) { #videos .reels { grid-template-columns: repeat(2, minmax(0, 380px)); justify-content: center; } }
+@media (min-width: 761px) { #testimonios .reels { grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: center; } }
 .steps-cta { display: flex; justify-content: center; margin-top: clamp(28px, 4vw, 44px); }
 .hero-foot { position: absolute; z-index: 1; left: 0; right: 0; bottom: 20px; display: grid; gap: 10px; justify-items: center; }
 .hero-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px clamp(16px, 2.4vw, 36px); padding-inline: var(--gutter); }
@@ -474,6 +475,10 @@ fbq('track', 'PageView');
           <video controls playsinline preload="metadata" poster="img/poster-testimonio-aliz.jpg"><source src="video/testimonio-aliz.mp4" type="video/mp4"></video>
           <figcaption><b>Testimonio de paciente</b><span><a href="https://www.instagram.com/alizsmp" target="_blank" rel="noopener">@alizsmp</a> en Instagram</span></figcaption>
         </figure>
+        <figure class="reel">
+          <video controls playsinline preload="metadata" poster="img/poster-testimonio-3.jpg"><source src="video/testimonio-3.mp4" type="video/mp4"></video>
+          <figcaption><b>Testimonio de paciente</b><span>Su visita a Axis</span></figcaption>
+        </figure>
       </div>
       <div class="steps-cta reveal"><a class="btn btn-gold" href="https://g.page/r/CWsJAFtX-xasEBM/review" target="_blank" rel="noopener">★ Déjanos tu reseña en Google</a></div>
     </div>
@@ -626,14 +631,6 @@ fbq('track', 'PageView');
             <h3>Dr. Brad Scully Chavez Padilla</h3>
             <p class="doc-role">Odontólogo general · UNICAH</p>
             <p>Estudiante de Ortodoncia y Ortopedia Maxilofacial</p>
-          </div>
-        </article>
-        <article class="doc reveal">
-          <div class="doc-photo"><img src="img/dra-maria-martinez.jpg" width="900" height="1125" loading="lazy" alt="Dra. María Fernanda Martinez sonriendo, con uniforme negro"></div>
-          <div class="doc-body">
-            <h3>Dra. María Fernanda Martinez Ruiz</h3>
-            <p class="doc-role">Odontóloga general · UNICAH</p>
-            <p>Estudiante de Endodoncia</p>
           </div>
         </article>
         <article class="doc reveal">
