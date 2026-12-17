@@ -343,6 +343,40 @@ a, button, summary, [role="button"] { touch-action: manipulation; }
 /* La transición solo existe mientras el elemento aparece (clase .revealing); así no pisa el hover ni el presionado */
 .reveal.revealing { transition: opacity 400ms cubic-bezier(0.23, 1, 0.32, 1), transform 400ms cubic-bezier(0.23, 1, 0.32, 1); }
 .reveal.pending { opacity: 0; transform: translateY(12px); }
+
+/* Navidad: gift cards (se oculta sola después de data-hasta) */
+.xmas { background: linear-gradient(180deg, #fbf7f1, #f6efe4); }
+.xmas .center-head h2 em { font-style: italic; color: var(--gold-deep); }
+.gifts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+@media (max-width: 1000px) { .gifts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .gifts { grid-template-columns: minmax(0, 1fr); max-width: 400px; margin-inline: auto; } }
+.gift { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: 18px 18px 22px; background: var(--white); border-radius: var(--r-md); box-shadow: var(--shadow); text-align: center; min-width: 0; }
+.gift-card { --rib: #c9a274; --rib-dark: #a87f52; position: relative; aspect-ratio: 5 / 3.4; border-radius: 12px; overflow: hidden; background: #fffdf9; border: 1px solid #ecdfcc; display: grid; place-content: center; gap: 2px; }
+.gift-card.red { --rib: #a3262e; --rib-dark: #7d1a21; }
+.gift-card::before, .gift-card::after { content: ""; position: absolute; background: linear-gradient(90deg, var(--rib), var(--rib-dark), var(--rib)); opacity: .9; }
+.gift-card::before { width: 140%; height: 12px; left: -10%; bottom: 2%; transform: rotate(-18deg); }
+.gift-card::after { width: 12px; height: 140%; right: 9%; top: -10%; transform: rotate(-18deg); }
+.gift-card { padding-bottom: 14%; }
+.gift-card i { position: relative; z-index: 1; font: italic 400 1.1rem/1 Georgia, "Times New Roman", serif; color: var(--rib-dark); }
+.gift-card b { position: relative; z-index: 1; font: 700 1.9rem/1 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: var(--ink); }
+.gift-card span { position: relative; z-index: 1; font: 600 .72rem/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin-top: 6px; }
+.gift h3 { font-size: var(--step-1); }
+.gift .price { font: 600 clamp(1.8rem, 1.5rem + 1vw, 2.3rem)/1 Georgia, "Times New Roman", serif; color: var(--gold-deep); margin: 10px 0 6px; }
+.gift p { margin: 0; font-size: .92rem; color: var(--muted); line-height: 1.5; }
+.gift .btn { width: 100%; padding-inline: 1em; }
+.gift-extra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(16px, 2vw, 28px); margin-top: clamp(16px, 2vw, 28px); }
+@media (max-width: 760px) { .gift-extra { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; } }
+.gift-extra > div { padding: clamp(22px, 3vw, 34px); border-radius: var(--r-md); background: var(--white); box-shadow: var(--shadow); display: grid; gap: 12px; align-content: center; justify-items: center; text-align: center; }
+.gift-extra h3 { font-size: var(--step-1); }
+.gift-extra p { margin: 0; color: var(--muted); }
+.bonus { border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -8px; }
+.bonus-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.bonus-row div { border: 1px solid var(--gold); border-radius: 14px; padding: 14px 10px; }
+.bonus-row b { display: block; font: 600 clamp(2rem, 1.6rem + 1.5vw, 2.8rem)/1 Georgia, "Times New Roman", serif; color: var(--gold-deep); }
+.bonus-row small { display: block; font-size: .85rem; color: var(--muted); line-height: 1.4; margin-top: 6px; }
+.bonus-row small strong { display: block; color: var(--ink); text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; }
+.xmas-foot { text-align: center; margin-top: clamp(28px, 4vw, 44px); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: var(--step-1); color: var(--gold-deep); }
+.hero-promo { display: inline-flex; align-items: center; gap: .5em; padding: .5em 1.1em; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(240,217,189,.6); color: var(--gold-light); font-size: var(--step--1); font-weight: 600; letter-spacing: .08em; text-decoration: none; backdrop-filter: blur(6px); }
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -388,6 +422,7 @@ fbq('track', 'PageView');
   <section class="hero" id="inicio">
     <div class="hero-bg"><img src="img/consultorio-vista.jpg" width="2000" height="1333" fetchpriority="high" alt="Consultorio de Axis Dental Studio con sillón dental frente al ventanal con vista a Tegucigalpa"></div>
     <div class="hero-copy wrap">
+      <a class="hero-promo js-xmas" href="#navidad">🎄 Gift cards de Navidad →</a>
       <h1>¿Por qué seguís posponiendo tu salud oral?</h1>
       <p class="hero-lead">El tiempo, el temor o las malas experiencias pasadas ya no son un problema. Diseñamos una atención personalizada a tus necesidades.</p>
       <div class="hero-actions">
@@ -397,6 +432,7 @@ fbq('track', 'PageView');
     <div class="hero-foot">
       <p class="hero-note">(+504) 8792-6121</p>
       <nav class="hero-nav" aria-label="Principal">
+        <a class="js-xmas" href="#navidad">Navidad</a>
         <a href="#testimonios">Testimonios</a>
         <a href="#servicios">Servicios</a>
         <a href="#preguntas">Preguntas</a>
@@ -404,6 +440,53 @@ fbq('track', 'PageView');
         <a href="#videos">Videos</a>
         <a href="#contacto">Contacto</a>
       </nav>
+    </div>
+  </section>
+
+  <section class="section xmas" id="navidad" data-hasta="2027-01-01">
+    <div class="wrap">
+      <div class="center-head reveal">
+        <span class="eyebrow">Gift cards de Navidad</span>
+        <h2>Regala salud y una sonrisa <em>esta Navidad</em></h2>
+      </div>
+      <div class="gifts">
+        <article class="gift reveal">
+          <div class="gift-card" aria-hidden="true"><i>Gift</i><b>CARD</b><span>1 Evaluación dental</span></div>
+          <div><h3>1 Evaluación dental</h3><p class="price">L 700</p><p>Incluye escaneo 3D y radiografía panorámica.</p></div>
+          <a class="btn btn-gold js-gift" href="#contacto" data-msg="Gift card de 1 evaluación dental (L 700)"><svg aria-hidden="true"><use href="#i-wa"/></svg>Regalar</a>
+        </article>
+        <article class="gift reveal">
+          <div class="gift-card red" aria-hidden="true"><i>Gift</i><b>CARD</b><span>1 Limpieza dental</span></div>
+          <div><h3>1 Limpieza dental</h3><p class="price">L 560</p><p>Disponible en diseño dorado o rojo.</p></div>
+          <a class="btn btn-gold js-gift" href="#contacto" data-msg="Gift card de 1 limpieza dental (L 560)"><svg aria-hidden="true"><use href="#i-wa"/></svg>Regalar</a>
+        </article>
+        <article class="gift reveal">
+          <div class="gift-card" aria-hidden="true"><i>Gift</i><b>CARD</b><span>2 Limpiezas al año</span></div>
+          <div><h3>2 Limpiezas al año</h3><p class="price">L 1,260</p><p>Disponible en diseño dorado o rojo.</p></div>
+          <a class="btn btn-gold js-gift" href="#contacto" data-msg="Gift card de 2 limpiezas al año (L 1,260)"><svg aria-hidden="true"><use href="#i-wa"/></svg>Regalar</a>
+        </article>
+        <article class="gift reveal">
+          <div class="gift-card red" aria-hidden="true"><i>Gift</i><b>CARD</b><span>1 Blanqueamiento</span></div>
+          <div><h3>1 Blanqueamiento</h3><p class="price">L 4,600</p><p>Disponible en diseño dorado o rojo.</p></div>
+          <a class="btn btn-gold js-gift" href="#contacto" data-msg="Gift card de 1 blanqueamiento (L 4,600)"><svg aria-hidden="true"><use href="#i-wa"/></svg>Regalar</a>
+        </article>
+      </div>
+      <div class="gift-extra">
+        <div class="reveal">
+          <h3>¿Prefieres un monto específico?</h3>
+          <p>También hacemos gift cards por el monto que tú elijas.</p>
+          <a class="btn btn-line js-gift" href="#contacto" data-msg="Gift card por un monto específico"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir la mía</a>
+        </div>
+        <div class="bonus reveal">
+          <span class="eyebrow">¡Un regalo también para ti!</span>
+          <p>Al comprar cualquier gift card, tú recibes:</p>
+          <div class="bonus-row">
+            <div><b>10%</b><small><strong>de descuento</strong>en limpiezas y evaluaciones</small></div>
+            <div><b>25%</b><small><strong>de descuento</strong>en blanqueamiento</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="xmas-foot reveal">¡Adquiere la tuya hoy y regala sonrisas!</p>
     </div>
   </section>
 
@@ -762,6 +845,20 @@ if (WA_READY) {
     a.target = "_blank";
     a.rel = "noopener";
   });
+}
+
+/* Navidad: botones de gift card abren WhatsApp con el mensaje; todo se oculta después de data-hasta */
+if (WA_READY) {
+  document.querySelectorAll(".js-gift").forEach(function (a) {
+    a.href = waLink("Hola, quiero comprar una " + a.getAttribute("data-msg") + " de Navidad en Axis Dental Studio.");
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+}
+var xmas = document.getElementById("navidad");
+if (xmas && new Date() >= new Date(xmas.getAttribute("data-hasta") + "T00:00:00")) {
+  xmas.remove();
+  document.querySelectorAll(".js-xmas").forEach(function (a) { a.remove(); });
 }
 
 /* Meta Pixel: contacto por WhatsApp (cualquier enlace a wa.me) */
