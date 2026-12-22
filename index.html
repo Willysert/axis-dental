@@ -249,6 +249,8 @@ section { scroll-margin-top: 76px; }
 .info > div { padding: 16px 0; border-top: 1px dotted rgba(255,255,255,.45); display: grid; gap: 4px; }
 .info dt { font-size: var(--step--1); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); }
 .info dd { margin: 0; overflow-wrap: anywhere; color: rgba(255,255,255,.95); }
+.info-link { text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .info-link:hover { color: var(--gold-light); } }
 .hours { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; font-variant-numeric: tabular-nums; }
 .map-link { display: inline-block; margin-top: 6px; font-size: var(--step--1); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .map-link:hover { text-decoration: underline; } }
@@ -780,10 +782,10 @@ fbq('track', 'PageView');
           <span class="eyebrow">Contacto</span>
           <h2>Agendá tu cita</h2>
           <dl class="info">
-            <div><dt>Dónde estamos</dt><dd>Torre Agalta, Blvd. Morazán<br>Piso 10, Local 1024<br>Tegucigalpa, Honduras<br><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Torre+Agalta+Boulevard+Moraz%C3%A1n+Tegucigalpa" target="_blank" rel="noopener">Ver en Google Maps →</a></dd></div>
-            <div><dt>Teléfono y WhatsApp</dt><dd>(+504) 8792-6121</dd></div>
+            <div><dt>Dónde estamos</dt><dd>Torre Agalta, Blvd. Morazán<br>Piso 10, Local 1024<br>Tegucigalpa, Honduras<br><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Axis+Dental+Studio+Torre+Agalta+Tegucigalpa" target="_blank" rel="noopener">Ver en Google Maps →</a></dd></div>
+            <div><dt>Teléfono y WhatsApp</dt><dd><a class="info-link" href="tel:+50487926121">(+504) 8792-6121</a></dd></div>
             <div><dt>Horario</dt><dd><span class="hours"><span>Lunes a viernes</span><span>7:00 a. m. – 6:00 p. m.</span></span><span class="hours"><span>Sábado y domingo</span><span>10:00 a. m. – 3:00 p. m.</span></span></dd></div>
-            <div><dt>Correo</dt><dd>axisdentalstudio@gmail.com</dd></div>
+            <div><dt>Correo</dt><dd><a class="info-link" href="mailto:axisdentalstudio@gmail.com">axisdentalstudio@gmail.com</a></dd></div>
             <div><dt>Redes</dt><dd><span class="social"><a href="https://instagram.com/axisldentalstudio" target="_blank" rel="noopener" aria-label="Instagram de Axis Dental Studio"><svg aria-hidden="true"><use href="#i-ig"/></svg>@axisldentalstudio</a><a href="https://www.facebook.com/share/1FPayUqLoh/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook de Axis Dental Studio"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a></span></dd></div>
           </dl>
         </div>
@@ -861,9 +863,9 @@ if (xmas && new Date() >= new Date(xmas.getAttribute("data-hasta") + "T00:00:00"
   document.querySelectorAll(".js-xmas").forEach(function (a) { a.remove(); });
 }
 
-/* Meta Pixel: contacto por WhatsApp (cualquier enlace a wa.me) */
+/* Meta Pixel: contacto por WhatsApp o llamada (enlaces a wa.me o tel:) */
 document.addEventListener("click", function (e) {
-  var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+  var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href^="tel:"]');
   if (a && window.fbq) fbq("track", "Contact");
 });
 
