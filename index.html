@@ -348,6 +348,12 @@ a, button, summary, [role="button"] { touch-action: manipulation; }
 
 /* Navidad: gift cards (se oculta sola después de data-hasta) */
 .xmas { background: linear-gradient(180deg, #fbf7f1, #f6efe4); }
+/* Nieve de Navidad (portada y gift cards); no tapa clics y se apaga con "reducir movimiento" */
+.xmas { position: relative; overflow: hidden; }
+.xmas > .wrap { position: relative; z-index: 1; }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .snow { z-index: 1; }
+.xmas .snow { z-index: 2; }
 .xmas .center-head h2 em { font-style: italic; color: var(--gold-deep); }
 .gifts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
 @media (max-width: 1000px) { .gifts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -861,6 +867,48 @@ var xmas = document.getElementById("navidad");
 if (xmas && new Date() >= new Date(xmas.getAttribute("data-hasta") + "T00:00:00")) {
   xmas.remove();
   document.querySelectorAll(".js-xmas").forEach(function (a) { a.remove(); });
+}
+
+/* Nieve: copos cayendo en la portada y en las gift cards mientras dure la promoción */
+if (xmas && xmas.isConnected && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  [[document.getElementById("inicio"), "255,255,255"], [xmas, "201,162,116"]].forEach(function (z) {
+    var box = z[0], rgb = z[1];
+    if (!box) return;
+    var c = document.createElement("canvas"), ctx = c.getContext("2d");
+    c.className = "snow"; c.setAttribute("aria-hidden", "true");
+    box.prepend(c);
+    var flakes = [], w = 0, h = 0, dpr = 1, visible = false, raf = 0;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = box.clientWidth; h = box.clientHeight;
+      c.width = w * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(140, w * h / 9000));
+      while (flakes.length < n) flakes.push(flake(true));
+      flakes.length = n;
+    }
+    function flake(anyY) {
+      return { x: Math.random() * w, y: anyY ? Math.random() * h : -8, r: 1 + Math.random() * 2.6,
+               v: 0.35 + Math.random() * 0.9, d: Math.random() * 6.28, a: 0.45 + Math.random() * 0.5 };
+    }
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.v; f.d += 0.012; f.x += Math.sin(f.d) * 0.45;
+        if (f.y > h + 8) { flakes[i] = flake(false); continue; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283);
+        ctx.fillStyle = "rgba(" + rgb + "," + f.a + ")"; ctx.fill();
+      }
+      raf = visible ? requestAnimationFrame(tick) : 0;
+    }
+    size();
+    window.addEventListener("resize", size, { passive: true });
+    new IntersectionObserver(function (e) {
+      visible = e[0].isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(tick);
+    }).observe(box);
+  });
 }
 
 /* Meta Pixel: contacto por WhatsApp o llamada (enlaces a wa.me o tel:) */
